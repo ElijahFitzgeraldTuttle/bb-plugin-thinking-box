@@ -1,0 +1,69 @@
+/* Matches bb's "Thread context before sending" card: rounded-lg, border-border, bg-surface-raised-solid, text-xs muted. */
+.tb-box {
+  --tb-lh: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 8px);
+  background: var(--surface-raised-solid, var(--background));
+  color: var(--muted-foreground);
+  font-size: 12px;
+  overflow: hidden;
+  animation: tb-in 160ms ease-out;
+}
+.tb-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.tb-head svg { width: 14px; height: 14px; flex: none; opacity: 0.85; }
+.tb-label {
+  font-weight: 500;
+  background: linear-gradient(90deg, var(--muted-foreground) 0%, var(--muted-foreground) 40%, var(--foreground) 50%, var(--muted-foreground) 60%, var(--muted-foreground) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: tb-shimmer 2.2s linear infinite;
+}
+/* Up to 5 lines tall; scrollable. The app keeps it scrolled to the newest line until the user scrolls up. */
+.tb-body {
+  max-height: calc(var(--tb-lh) * 5);
+  margin: 0 4px 8px 10px;
+  padding-right: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  line-height: var(--tb-lh);
+  color: color-mix(in oklch, var(--muted-foreground) 82%, transparent);
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.tb-box:hover .tb-body, .tb-body:focus-visible { scrollbar-color: var(--border) transparent; }
+.tb-latest {
+  margin-left: auto;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.tb-latest:hover { color: var(--foreground); background: var(--accent); }
+.tb-body.tb-clipped {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--tb-lh));
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--tb-lh));
+}
+.tb-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@keyframes tb-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@keyframes tb-shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tb-box, .tb-label { animation: none; }
+  .tb-label { color: var(--muted-foreground); background: none; }
+}
